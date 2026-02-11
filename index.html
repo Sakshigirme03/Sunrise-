@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunrise With Me?</title>
+
+<style>
+body {
+    background-color: #e6d7cf;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    background: #f5f0ec;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    width: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h2 {
+    color: #7b4b3a;
+}
+
+img {
+    width: 220px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+video {
+    width: 100%;
+    max-width: 220px;
+    border-radius: 15px;
+    margin: 20px auto 0 auto;
+    display: none;
+}
+
+button {
+    padding: 10px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#yesBtn {
+    background-color: #d9a6a0;
+    color: white;
+}
+
+#noBtn {
+    background-color: #e6cfc3;
+    color: #5c3a2e;
+}
+
+#celebration {
+    margin-top: 15px;
+    font-size: 22px;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2 id="question">Will you come watch the sunrise with me? 🌅</h2>
+
+    <!-- cat8 is FIRST -->
+    <img id="catImage" src="cat8.jpg">
+
+    <video id="danceVideo" src="kissvid.mp4"></video>
+
+    <div>
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <div id="celebration"></div>
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+let catImage = document.getElementById("catImage");
+let danceVideo = document.getElementById("danceVideo");
+let question = document.getElementById("question");
+let celebration = document.getElementById("celebration");
+
+/* IMPORTANT: NO images/ HERE */
+let images = [
+    "cat8.jpg",
+    "cat1.jpg",
+    "cat2.jpg",
+    "cat3.jpg",
+    "cat4.jpg",
+    "cat5.jpg",
+    "cat6.jpg",
+    "cat7.jpg"
+];
+
+let messages = [
+    "Pleaseeee 🥺",
+    "Just one sunrise 🌄",
+    "It will be soft and peaceful 😔",
+    "Look at this face… 🥲",
+    "Don’t say no again 😩",
+    "I’m emotionally invested now 😭",
+    "This is serious now 😶",
+    "Final attempt… choose wisely 💔"
+];
+
+let index = 0;
+let yesSize = 16;
+let noSize = 16;
+
+noBtn.addEventListener("click", function() {
+
+    if (index < images.length - 1) {
+        index++;
+        catImage.src = images[index];
+        question.innerText = messages[index - 1];
+    }
+
+    yesSize += 6;
+    noSize -= 3;
+
+    yesBtn.style.fontSize = yesSize + "px";
+    noBtn.style.fontSize = noSize + "px";
+
+    /* When last cat reached */
+    if (index === images.length - 1) {
+        noBtn.style.display = "none";
+    }
+});
+
+yesBtn.addEventListener("click", function() {
+
+    catImage.style.display = "none";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+
+    danceVideo.style.display = "block";
+    danceVideo.play();
+
+    question.innerText = "YAYYYYYY 💃🐱✨";
+
+    celebration.style.display = "block";
+    celebration.innerText = "YEYEYEYE 🎉😌";
+});
+
+});
+</script>
+
+</body>
+</html>
